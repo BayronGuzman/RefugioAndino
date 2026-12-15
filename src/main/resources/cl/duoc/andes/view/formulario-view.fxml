@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.andes.controller.FormularioController"
+            styleClass="fondo" prefWidth="800">
+
+    <top>
+        <StackPane styleClass="cabecera, cabecera-formulario" alignment="CENTER_RIGHT">
+            <HBox alignment="CENTER_LEFT">
+                <Label fx:id="lblTitulo" text="Nuevo equipo" styleClass="titulo"/>
+            </HBox>
+            <Region styleClass="montana" prefWidth="150" prefHeight="40" maxWidth="150" maxHeight="40" mouseTransparent="true"/>
+        </StackPane>
+    </top>
+
+    <center>
+        <HBox spacing="16" styleClass="contenido-formulario">
+
+            <VBox spacing="16" HBox.hgrow="ALWAYS" prefWidth="370">
+                <VBox styleClass="tarjeta" spacing="6">
+                    <Label text="Datos generales" styleClass="seccion-titulo"/>
+                    <Label text="Tipo"/>
+                    <ComboBox fx:id="cbTipo" promptText="Seleccione" maxWidth="Infinity"/>
+                    <Label text="Código"/>
+                    <TextField fx:id="txtCodigo"/>
+                    <Label fx:id="lblFormatoCodigo" styleClass="ayuda" text="Seleccione un tipo para ver el formato"/>
+                    <Label text="Marca"/>
+                    <TextField fx:id="txtMarca" promptText="Ej.: Quechua"/>
+                    <Label text="Días de arriendo (1-30)"/>
+                    <TextField fx:id="txtDias"/>
+                    <Label text="Estado"/>
+                    <ComboBox fx:id="cbEstado" maxWidth="Infinity"/>
+                </VBox>
+                <VBox styleClass="tarjeta" spacing="6">
+                    <Label text="Cliente" styleClass="seccion-titulo"/>
+                    <ComboBox fx:id="cbCliente" promptText="Seleccione un cliente registrado" maxWidth="Infinity"/>
+                    <CheckBox fx:id="chkClienteNuevo" text="Registrar un cliente nuevo"/>
+                    <VBox fx:id="boxClienteNuevo" spacing="6">
+                        <Label text="RUT (12345678-9)"/>
+                        <TextField fx:id="txtRut"/>
+                        <Label text="Nombre completo"/>
+                        <TextField fx:id="txtNombreCliente"/>
+                        <Label text="Teléfono (9 dígitos)"/>
+                        <TextField fx:id="txtTelefono"/>
+                    </VBox>
+                </VBox>
+            </VBox>
+
+            <VBox spacing="16" HBox.hgrow="ALWAYS" prefWidth="370">
+                <VBox styleClass="tarjeta" spacing="6">
+                    <Label text="Datos propios del tipo" styleClass="seccion-titulo"/>
+                    <VBox fx:id="boxCarpa" spacing="6" styleClass="grupo-tipo">
+                        <Label text="Datos de la carpa" styleClass="grupo-titulo"/>
+                        <Label text="Personas (1-8)"/>
+                        <TextField fx:id="txtPersonas"/>
+                        <Label text="Temporada"/>
+                        <ComboBox fx:id="cbTemporada" maxWidth="Infinity"/>
+                    </VBox>
+                    <VBox fx:id="boxSaco" spacing="6" styleClass="grupo-tipo">
+                        <Label text="Datos del saco de dormir" styleClass="grupo-titulo"/>
+                        <Label text="Confort (-30 a 10 °C)"/>
+                        <TextField fx:id="txtConfort"/>
+                        <Label text="Relleno"/>
+                        <ComboBox fx:id="cbRelleno" maxWidth="Infinity"/>
+                    </VBox>
+                    <VBox fx:id="boxMochila" spacing="6" styleClass="grupo-tipo">
+                        <Label text="Datos de la mochila" styleClass="grupo-titulo"/>
+                        <Label text="Litros (20-100)"/>
+                        <TextField fx:id="txtLitros"/>
+                        <Label text="Uso"/>
+                        <ComboBox fx:id="cbUso" maxWidth="Infinity"/>
+                    </VBox>
+                </VBox>
+            </VBox>
+        </HBox>
+    </center>
+
+    <bottom>
+        <VBox spacing="10" styleClass="pie-formulario">
+            <Label fx:id="lblMensaje" styleClass="error-formulario" wrapText="true" maxWidth="Infinity" minHeight="34"/>
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Button text="Cancelar" onAction="#onCancelar" cancelButton="true"/>
+                <Button text="Guardar" onAction="#onGuardar" defaultButton="true" styleClass="boton-principal"/>
+            </HBox>
+        </VBox>
+    </bottom>
+</BorderPane>

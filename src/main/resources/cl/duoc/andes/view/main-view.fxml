@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.andes.controller.MainController"
+            styleClass="fondo" prefWidth="1220" prefHeight="700">
+
+    <top>
+        <StackPane styleClass="cabecera" alignment="CENTER_RIGHT">
+            <VBox spacing="2" alignment="CENTER_LEFT">
+                <Label text="Refugio Andino" styleClass="titulo"/>
+                <Label text="Arriendo de equipos de montaña · Cordillera de los Andes" styleClass="subtitulo"/>
+            </VBox>
+            <Region styleClass="montana" prefWidth="230" prefHeight="62" maxWidth="230" maxHeight="62" mouseTransparent="true"/>
+        </StackPane>
+    </top>
+
+    <center>
+        <VBox spacing="12" styleClass="zona-central">
+
+            <HBox styleClass="tarjeta, barra-herramientas" alignment="CENTER_LEFT" spacing="12">
+                <Label text="Buscar" styleClass="etiqueta-barra"/>
+                <TextField fx:id="txtBuscar" promptText="Código, marca, nombre o RUT del cliente" HBox.hgrow="ALWAYS"/>
+                <Label text="Tipo de equipo" styleClass="etiqueta-barra"/>
+                <ComboBox fx:id="cbFiltroTipo" prefWidth="170"/>
+            </HBox>
+
+            <HBox spacing="14" VBox.vgrow="ALWAYS">
+                <TableView fx:id="tabla" HBox.hgrow="ALWAYS" styleClass="tarjeta-tabla">
+                    <columns>
+                        <TableColumn fx:id="colCodigo" text="Código" prefWidth="96" minWidth="96" maxWidth="96"/>
+                        <TableColumn fx:id="colTipo" text="Tipo" prefWidth="135" minWidth="135" maxWidth="135"/>
+                        <TableColumn fx:id="colMarca" text="Marca" prefWidth="110" minWidth="110" maxWidth="110"/>
+                        <TableColumn fx:id="colCliente" text="Cliente" prefWidth="200" minWidth="140"/>
+                        <TableColumn fx:id="colDias" text="Días" prefWidth="56" minWidth="56" maxWidth="56"/>
+                        <TableColumn fx:id="colEstado" text="Estado" prefWidth="110" minWidth="110" maxWidth="110"/>
+                        <TableColumn fx:id="colHigienizado" text="Higienizado" prefWidth="100" minWidth="100" maxWidth="100"/>
+                        <TableColumn fx:id="colValor" text="Valor arriendo" prefWidth="150" minWidth="150" maxWidth="150"/>
+                    </columns>
+                </TableView>
+                <VBox spacing="10" prefWidth="170" minWidth="170">
+                    <Button text="Nuevo equipo" onAction="#onNuevo" maxWidth="Infinity" styleClass="boton-principal"/>
+                    <Button fx:id="btnEditar" text="Editar" onAction="#onEditar" maxWidth="Infinity"/>
+                    <Button fx:id="btnAvanzar" text="Avanzar estado" onAction="#onAvanzarEstado" maxWidth="Infinity"/>
+                    <Button fx:id="btnEliminar" text="Eliminar" onAction="#onEliminar" maxWidth="Infinity" styleClass="boton-peligro"/>
+                    <Region VBox.vgrow="ALWAYS"/>
+                    <Label text="ESTADOS" styleClass="leyenda-titulo"/>
+                    <Label text="Reservado" styleClass="leyenda, estado-reservado" maxWidth="Infinity"/>
+                    <Label text="En arriendo" styleClass="leyenda, estado-en-arriendo" maxWidth="Infinity"/>
+                    <Label text="Devuelto" styleClass="leyenda, estado-devuelto" maxWidth="Infinity"/>
+                    <Label text="Finalizado" styleClass="leyenda, estado-finalizado" maxWidth="Infinity"/>
+                </VBox>
+            </HBox>
+
+            <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34" wrapText="true"/>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox styleClass="barra-indicadores" alignment="CENTER_LEFT" spacing="16">
+            <VBox styleClass="indicador-tarjeta">
+                <Label text="EQUIPOS REGISTRADOS" styleClass="indicador-titulo"/>
+                <Label fx:id="lblTotalEquipos" styleClass="indicador-valor"/>
+            </VBox>
+            <VBox styleClass="indicador-tarjeta">
+                <Label text="VALOR TOTAL DE ARRIENDOS" styleClass="indicador-titulo"/>
+                <Label fx:id="lblValorTotal" styleClass="indicador-valor"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblMostrando" styleClass="indicador-secundario"/>
+        </HBox>
+    </bottom>
+</BorderPane>
